@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { User, ChevronDown } from "lucide-react";
+import { User, ChevronDown, ShoppingCart } from "lucide-react";
 
 const Navbar = () => {
   return (
@@ -14,6 +14,9 @@ const Navbar = () => {
       </div>
 
       <div className="userContainer">
+        <div className="shoppingCartContainer">
+          <ShoppingCart color="black" />
+        </div>
         <User color="black" />
         <ChevronDown color="black" />
       </div>
