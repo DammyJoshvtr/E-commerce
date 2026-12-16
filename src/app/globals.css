@@ -48,9 +48,65 @@ body {
 /* Page.tsx */
 
 .categoryContainer {
-  @apply flex gap-8 items-center w-full overflow-x-auto py-4 px-6;
+  @apply mb-8;
+}
+
+.categoryTitle {
+  @apply mb-4 text-xl font-bold text-gray-900;
+}
+
+.categoryList {
+  @apply flex flex-wrap items-center gap-3;
 }
 
 .categoryButton {
-  @apply px-4 border   border-black text-black text-sm font-medium rounded-md transition-colors duration-300;
+  @apply rounded-full border border-gray-200 bg-white px-5 py-2 text-sm font-medium text-gray-600 transition-all duration-200 hover:border-blue-600 hover:bg-blue-600 hover:text-white;
+}
+
+/* Product Container  */
+
+.productContainer {
+  @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-6;
+}
+
+/* src/components/card/Card.tsx */
+
+.productCard {
+  @apply overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg;
+}
+
+.productImageContainer {
+  @apply relative h-52 w-full overflow-hidden bg-gray-100;
+}
+
+.productImage {
+  @apply object-cover transition duration-300 hover:scale-105;
+}
+
+.productInfo {
+  @apply p-4;
+}
+
+.productType {
+  @apply text-xs font-semibold uppercase tracking-wide text-blue-600;
+}
+
+.productName {
+  @apply mt-2 text-lg font-semibold text-gray-900;
+}
+
+.productDescription {
+  @apply mt-2 line-clamp-2 text-sm leading-relaxed text-gray-500;
+}
+
+.productFooter {
+  @apply mt-4 flex items-center justify-between gap-2;
+}
+
+.productPrice {
+  @apply text-lg font-bold text-gray-900;
+}
+
+.addToCartButton {
+  @apply rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700;
 }
