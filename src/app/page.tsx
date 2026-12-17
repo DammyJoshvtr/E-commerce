@@ -1,15 +1,22 @@
+"use client";
+
+import { useState } from "react";
+
 import ProductCard from "@/src/components/cards/Card";
 import products from "@/src/data/products.json";
 
 export default function Home() {
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
   const categories = [
     "All",
-    "Electronics",
-    "Clothes",
-    "Shoes",
-    "Accessories",
-    "Books",
+    ...new Set(products.map((product) => product.type)),
   ];
+
+  const filteredProducts =
+    selectedCategory === "All"
+      ? products
+      : products.filter((product) => product.type === selectedCategory);
 
   return (
     <main className="mx-4 my-4">
@@ -19,25 +26,23 @@ export default function Home() {
 
         <div className="categoryList">
           {categories.map((category) => (
-            <button key={category} className="categoryButton">
+            <button
+              key={category}
+              className={`categoryButton ${
+                selectedCategory === category ? "activeCategory" : ""
+              }`}
+              onClick={() => setSelectedCategory(category)}
+            >
               {category}
             </button>
           ))}
         </div>
       </div>
 
-      {/* Product Card */}
+      {/* Products */}
       <div className="productContainer">
-        {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            name={product.name}
-            slug={product.slug}
-            picture={product.picture}
-            type={product.type}
-            price={product.price}
-            description={product.description}
-          />
+        {filteredProducts.map((product) => (
+          <ProductCard key={product.id} {...product} />
         ))}
       </div>
     </main>
