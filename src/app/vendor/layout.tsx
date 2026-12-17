@@ -1,20 +1,20 @@
-import VendorNavbar from "@/src/components/navbar/VendorNavbar";
-// import VendorSidebar from "@/src/components/sidebar/VendorSidebar";
+  import VendorNavbar from "@/src/components/navbar/VendorNavbar";
+  import Sidebar from "@/src/components/Sidebar";
 
-const VendorLayout = ({
-  children,
-}: Readonly<{ children: React.ReactNode }>) => {
-  return (
-    <div className="vendorLayout">
-      <VendorNavbar />
+  const VendorLayout = ({
+    children,
+  }: Readonly<{ children: React.ReactNode }>) => {
+    return (
+      <div className="vendorLayout">
+        <VendorNavbar />
 
-      <div className="vendorBody">
-        {/* <VendorSidebar /> */}
+        <div className="vendorBody">
+          <Sidebar />
 
-        <main className="vendorMain">{children}</main>
+          <main className="vendorMain">{children}</main>
+        </div>
       </div>
-    </div>
-  );
-};
+    );
+  };
 
-export default VendorLayout;
+  export default VendorLayout;
