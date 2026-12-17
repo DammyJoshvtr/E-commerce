@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { User, ChevronDown, ShoppingCart } from "lucide-react";
 
+import Link from "next/link";
+
 const Navbar = () => {
   return (
     <nav className="navbar">
@@ -14,9 +16,9 @@ const Navbar = () => {
       </div>
 
       <div className="userContainer">
-        <div className="shoppingCartContainer">
+        <Link className="shoppingCartContainer" href="/cart">
           <ShoppingCart color="black" />
-        </div>
+        </Link>
         <User color="black" />
         <ChevronDown color="black" />
       </div>
