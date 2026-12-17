@@ -3,7 +3,7 @@ import { User, ChevronDown, ShoppingCart } from "lucide-react";
 
 import Link from "next/link";
 
-const Navbar = () => {
+const UserNavbar = () => {
   return (
     <nav className="navbar">
       <div className="logoContainer">
@@ -26,4 +26,4 @@ const Navbar = () => {
   );
 };
 
-export default Navbar;
+export default UserNavbar;
