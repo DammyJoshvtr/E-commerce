@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
-import CheckoutCard from "@/src/components/cards/CheckoutCard";
+import CheckoutCard from "@/src/components/cards/buyerCards/CheckoutCard";
 import { ChevronLeft } from "lucide-react";
 
 const Checkout = () => {

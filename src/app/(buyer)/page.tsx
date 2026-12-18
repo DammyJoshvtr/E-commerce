@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import ProductCard from "@/src/components/cards/Card";
+import ProductCard from "@/src/components/cards/buyerCards/Card";
 import products from "@/src/data/products.json";
 
 export default function Home() {

@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "Total Products",
+    "value": "128",
+    "description": "Products currently listed in your store",
+    "icon": "package",
+    "trend": null,
+    "trendLabel": null
+  },
+  {
+    "id": 2,
+    "title": "Total Orders",
+    "value": "256",
+    "description": "Orders received since you joined",
+    "icon": "shopping-bag",
+    "trend": "+12.5%",
+    "trendLabel": "Compared to last month"
+  },
+  {
+    "id": 3,
+    "title": "Total Revenue",
+    "value": "₦845,000",
+    "description": "Total revenue generated from sales",
+    "icon": "wallet",
+    "trend": "+8.5%",
+    "trendLabel": "Compared to last month"
+  },
+  {
+    "id": 4,
+    "title": "Pending Orders",
+    "value": "18",
+    "description": "Orders waiting to be processed",
+    "icon": "clock",
+    "trend": null,
+    "trendLabel": null
+  }
+]

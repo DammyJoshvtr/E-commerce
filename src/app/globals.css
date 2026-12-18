@@ -188,6 +188,31 @@ body {
 }
 
 
+/* =========================
+============================
+Vendor OverviewCard Component
+=============================
+=============================*/
+
+
+.vendorOverview {
+  @apply flex flex-col gap-6;
+}
+
+.overviewHeader {
+  @apply flex items-center justify-between;
+}
+
+.overviewHeading {
+  @apply text-2xl font-bold text-gray-900;
+}
+
+.overviewSubtitle {
+  @apply mt-1 text-sm text-gray-500;
+}
+
+
+
 /* Page.tsx */
 
 .categoryContainer {
