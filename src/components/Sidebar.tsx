@@ -1,7 +1,30 @@
 import Link from "next/link";
-import { LayoutDashboard, Package, ShoppingBag, Settings } from "lucide-react";
+import {usePathname} from "next/navigation";
+import { LayoutDashboard, Package, ShoppingBag, Settings, Layout } from "lucide-react";
 
 const Sidebar = () => {
+
+  const pathname = usePathname();
+
+  const navLink = [{
+    name: "Overview",
+    href: "/overview",
+    icon: <LayoutDashboard size={19} />,
+  }, {
+    name: "Products",
+    href: "/products",
+    icon: <Package size={19} />,
+  }, {
+    name: "Orders",
+    href: "/orders",
+    icon: <ShoppingBag size={19} />,
+  }, {
+    name: "Settings",
+    href: "/settings",
+    icon: <Settings size={19} />,
+  }]
+
+
   return (
     <aside className="sidebarContainer">
       <div className="sidebarHeader">
@@ -9,25 +32,19 @@ const Sidebar = () => {
       </div>
 
       <nav className="sidebarNavigation">
-        <Link href="/overview" className="sidebarLink activeSidebarLink">
-          <LayoutDashboard size={19} />
-          <span>Overview</span>
-        </Link>
+        {navLink.map((link) => {
 
-        <Link href="/products" className="sidebarLink">
-          <Package size={19} />
-          <span>Products</span>
-        </Link>
+          const isActive = pathname === link.href ||
+          (link.href !== "/vendor" && pathname.startsWith(`${link.href}/`))
 
-        <Link href="/orders" className="sidebarLink">
-          <ShoppingBag size={19} />
-          <span>Orders</span>
-        </Link>
 
-        <Link href="/settings" className="sidebarLink">
-          <Settings size={19} />
-          <span>Settings</span>
-        </Link>
+          return (
+            <Link href={link.href} className={isActive ? "sidebarLink activeSidebarLink" : "sidebarLink"}>
+              {link.icon}
+              <span>{link.name}</span>
+            </Link>
+          );
+        })}
       </nav>
 
       <div className="sidebarFooter">
