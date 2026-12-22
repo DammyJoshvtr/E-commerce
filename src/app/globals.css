@@ -184,6 +184,87 @@ body {
   @apply text-gray-400;
 }
 
+/* Profile Dropdown Wrapper */
+.vendorProfileWrapper {
+  @apply relative;
+}
+
+/* Profile Toggle */
+.vendorProfileToggle {
+  @apply flex cursor-pointer items-center justify-center rounded-md p-1 text-gray-500 transition hover:bg-gray-100 hover:text-gray-800;
+}
+
+.vendorProfileChevron {
+  @apply transition-transform duration-200;
+}
+
+.vendorChevronOpen {
+  @apply rotate-180;
+}
+
+/* Dropdown Container */
+.vendorProfileDropdown {
+  @apply absolute right-0 top-full z-50 mt-3 w-64 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl;
+  animation: vendorDropdownAnimation 0.2s ease-out;
+}
+
+/* Dropdown Header */
+.vendorDropdownHeader {
+  @apply flex items-center gap-3 p-4;
+}
+
+.vendorDropdownAvatar {
+  @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700;
+}
+
+.vendorDropdownHeader h4 {
+  @apply text-sm font-semibold text-gray-900;
+}
+
+.vendorDropdownHeader p {
+  @apply mt-1 text-xs text-gray-400;
+}
+
+/* Divider */
+.vendorDropdownDivider {
+  @apply border-t border-gray-100;
+}
+
+/* Dropdown Links */
+.vendorDropdownLink {
+  @apply flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 transition hover:bg-blue-50 hover:text-blue-600;
+}
+
+.vendorDropdownLink svg {
+  @apply text-gray-400 transition;
+}
+
+.vendorDropdownLink:hover svg {
+  @apply text-blue-600;
+}
+
+/* Switch to Buyer */
+.vendorSwitchLink {
+  @apply bg-gray-50 text-blue-600 hover:bg-blue-50;
+}
+
+.vendorSwitchLink svg {
+  @apply text-blue-500;
+}
+
+/* Animation */
+@keyframes vendorDropdownAnimation {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 
 /* =========================
    VENDOR LAYOUT
