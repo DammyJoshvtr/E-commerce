@@ -188,31 +188,96 @@ body {
 }
 
 
-/* =========================
-============================
-Vendor OverviewCard Component
-=============================
-=============================*/
 
 
-/* .vendorOverview {
-  @apply flex flex-col gap-6;
+/* =================================
+   VENDOR OVERVIEW PAGE
+================================= */
+
+.vendorOverviewPage {
+  @apply flex flex-col gap-8;
 }
 
-.overviewHeader {
-  @apply flex items-center justify-between;
+/* WELCOME HEADER */
+
+.overviewWelcome {
+  @apply flex flex-wrap items-center justify-between gap-5;
 }
 
-.overviewHeading {
-  @apply text-2xl font-bold text-gray-900;
+.overviewGreeting {
+  @apply mb-2 text-sm font-medium text-blue-600;
 }
 
-.overviewSubtitle {
+.overviewWelcome h1 {
+  @apply text-2xl font-bold tracking-tight text-gray-900;
+}
+
+.overviewWelcome > div:first-child > p:last-child {
   @apply mt-1 text-sm text-gray-500;
-} */
+}
+
+.overviewDate {
+  @apply flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm font-medium text-gray-600 shadow-sm;
+}
+
+/* STATISTICS SECTION */
+
+.overviewStatsSection {
+  @apply flex flex-col gap-5;
+}
+
+.overviewSectionHeading h2 {
+  @apply text-lg font-bold text-gray-900;
+}
+
+.overviewSectionHeading p {
+  @apply mt-1 text-sm text-gray-500;
+}
+
+/* OVERVIEW CARDS GRID */
+
+.overviewCardsGrid {
+  @apply grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4;
+}
+
+/* LOWER DASHBOARD SECTION */
+
+.overviewLowerSection {
+  @apply grid grid-cols-1 gap-5 xl:grid-cols-2;
+}
+
+.overviewPlaceholder {
+  @apply flex min-h-52 flex-col items-start justify-center rounded-xl border border-gray-200 bg-white p-6 shadow-sm;
+}
+
+.overviewPlaceholderIcon {
+  @apply mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600;
+}
+
+.overviewPlaceholder h3 {
+  @apply text-base font-semibold text-gray-900;
+}
+
+.overviewPlaceholder p {
+  @apply mt-2 max-w-sm text-sm leading-6 text-gray-500;
+}
+
+/* RESPONSIVENESS */
+
+@media (max-width: 640px) {
+  .vendorOverviewPage {
+    @apply gap-6;
+  }
+
+  .overviewDate {
+    @apply w-full justify-center;
+  }
+}
 
 
-/* OVERVIEW CARDS */
+
+
+/* VENDOR OVERVIEW CARDS === src/components/cards/vendorCards/OverviewCard.tsx */
 
 .overviewGrid {
   @apply grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4;
@@ -250,6 +315,296 @@ Vendor OverviewCard Component
   @apply flex items-center gap-1 text-xs font-semibold text-green-600;
 }
 
+
+/* VENDOR PRODUCT CARD */
+
+.vendorProductCard {
+  @apply overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md;
+}
+
+.vendorProductImage {
+  @apply relative h-48 w-full overflow-hidden bg-gray-100;
+}
+
+.vendorProductImage img {
+  @apply object-cover transition duration-300 hover:scale-105;
+}
+
+.productStatus {
+  @apply absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold;
+}
+
+.statusActive {
+  @apply bg-green-100 text-green-700;
+}
+
+.statusOutOfStock {
+  @apply bg-red-100 text-red-700;
+}
+
+.vendorProductInfo {
+  @apply p-4;
+}
+
+.vendorProductHeading {
+  @apply mb-4;
+}
+
+.vendorProductCategory {
+  @apply mb-1 text-xs font-medium uppercase tracking-wide text-gray-400;
+}
+
+.vendorProductName {
+  @apply line-clamp-1 text-base font-semibold text-gray-900;
+}
+
+.vendorProductStats {
+  @apply grid grid-cols-3 gap-2 border-y border-gray-100 py-4;
+}
+
+.vendorProductStats div {
+  @apply flex min-w-0 flex-col gap-1;
+}
+
+.vendorProductStats span {
+  @apply text-xs text-gray-400;
+}
+
+.vendorProductStats strong {
+  @apply truncate text-sm font-semibold text-gray-800;
+}
+
+.vendorProductActions {
+  @apply mt-4 flex items-center gap-2;
+}
+
+.productViewButton,
+.productEditButton {
+  @apply flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition;
+}
+
+.productViewButton {
+  @apply bg-gray-100 text-gray-700 hover:bg-gray-200;
+}
+
+.productEditButton {
+  @apply bg-blue-50 text-blue-600 hover:bg-blue-100;
+}
+
+.productDeleteButton {
+  @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-500 transition hover:bg-red-100;
+}
+
+/* PRODUCT GRID */
+
+
+/* VENDOR PRODUCT CARD COMPONENT */
+
+.vendorProductCard {
+  @apply overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md;
+}
+
+.vendorProductImage {
+  @apply relative h-48 w-full overflow-hidden bg-gray-100;
+}
+
+.vendorProductImage img {
+  @apply object-cover transition duration-300 hover:scale-105;
+}
+
+.productStatus {
+  @apply absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold;
+}
+
+.statusActive {
+  @apply bg-green-100 text-green-700;
+}
+
+.statusOutOfStock {
+  @apply bg-red-100 text-red-700;
+}
+
+.vendorProductInfo {
+  @apply p-4;
+}
+
+.vendorProductHeading {
+  @apply mb-4;
+}
+
+.vendorProductCategory {
+  @apply mb-1 text-xs font-medium uppercase tracking-wide text-gray-400;
+}
+
+.vendorProductName {
+  @apply line-clamp-1 text-base font-semibold text-gray-900;
+}
+
+.vendorProductStats {
+  @apply grid grid-cols-3 gap-2 border-y border-gray-100 py-4;
+}
+
+.vendorProductStats div {
+  @apply flex min-w-0 flex-col gap-1;
+}
+
+.vendorProductStats span {
+  @apply text-xs text-gray-400;
+}
+
+.vendorProductStats strong {
+  @apply truncate text-sm font-semibold text-gray-800;
+}
+
+.vendorProductActions {
+  @apply mt-4 flex items-center gap-2;
+}
+
+.productViewButton,
+.productEditButton {
+  @apply flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition;
+}
+
+.productViewButton {
+  @apply bg-gray-100 text-gray-700 hover:bg-gray-200;
+}
+
+.productEditButton {
+  @apply bg-blue-50 text-blue-600 hover:bg-blue-100;
+}
+
+.productDeleteButton {
+  @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-500 transition hover:bg-red-100;
+}
+
+/* PRODUCT GRID */
+
+.vendorProductsGrid {
+  @apply grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3;
+}
+
+/* =================================
+   VENDOR PRODUCTS PAGE
+================================= */
+
+.productsPage {
+  @apply flex flex-col gap-7;
+}
+
+/* PAGE HEADER */
+
+.productsPageHeader {
+  @apply flex flex-wrap items-center justify-between gap-5;
+}
+
+.productsBreadcrumb {
+  @apply mb-2 text-xs font-medium text-gray-400;
+}
+
+.productsPageTitle {
+  @apply text-2xl font-bold tracking-tight text-gray-900;
+}
+
+.productsPageSubtitle {
+  @apply mt-1 text-sm text-gray-500;
+}
+
+.addProductButton {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-blue-700 hover:shadow-md;
+}
+
+/* SUMMARY CARD */
+
+.productsSummary {
+  @apply flex flex-wrap items-center gap-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm;
+}
+
+.productsSummaryIcon {
+  @apply flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600;
+}
+
+.productsSummary p {
+  @apply text-xs font-medium text-gray-500;
+}
+
+.productsSummary h2 {
+  @apply mt-1 text-2xl font-bold text-gray-900;
+}
+
+.productsSummaryNote {
+  @apply ml-auto text-xs text-gray-400;
+}
+
+/* SEARCH AND FILTER */
+
+.productsToolbar {
+  @apply flex flex-wrap items-center gap-3;
+}
+
+.productsSearch {
+  @apply flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3 text-gray-400 transition focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-100;
+}
+
+.productsSearch input {
+  @apply w-full bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-400;
+}
+
+.productsFilterButton {
+  @apply flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-5 py-3 text-sm font-medium text-gray-600 transition hover:border-blue-300 hover:text-blue-600;
+}
+
+/* PRODUCTS SECTION HEADING */
+
+.productsSectionHeader {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}
+
+.productsSectionHeader h2 {
+  @apply text-lg font-bold text-gray-900;
+}
+
+.productsSectionHeader p {
+  @apply mt-1 text-xs text-gray-500;
+}
+
+.productsSectionHeader span {
+  @apply rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-600;
+}
+
+/* PRODUCTS GRID */
+
+.vendorProductsGrid {
+  @apply grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4;
+}
+
+/* RESPONSIVENESS */
+
+@media (max-width: 640px) {
+  .productsPage {
+    @apply gap-5;
+  }
+
+  .productsPageHeader {
+    @apply items-start;
+  }
+
+  .addProductButton {
+    @apply w-full;
+  }
+
+  .productsSummaryNote {
+    @apply ml-0 w-full;
+  }
+}
+
+
+
+
+/* ============================ */
+/* ============================ */
+/* ============================ */
+/* ============================ */
+/* BUYERS SECTION */
 
 
 
