@@ -6,12 +6,13 @@ import {
   Clock,
   TrendingUp,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 type OverviewCardProps = {
   title: string;
   value: string;
   description: string;
-  icon: React.ElementType;
+  icon: LucideIcon;
   trend?: string;
 };
 
