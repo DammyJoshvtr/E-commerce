@@ -51,6 +51,84 @@ body {
   @apply relative rounded-full px-6 py-2 bg-gray-100 hover:bg-gray-200 transition-all duration-200 cursor-pointer;
 }
 
+/* User Dropdown */
+.userDropdownWrapper {
+  @apply relative flex items-center;
+}
+
+.userDropdownTrigger {
+  @apply flex cursor-pointer items-center gap-2 rounded-lg p-2 text-gray-700 transition hover:bg-gray-100;
+}
+
+.dropdownArrow {
+  @apply transition-transform duration-200;
+}
+
+.dropdownArrowOpen {
+  @apply rotate-180;
+}
+
+.userDropdown {
+  @apply absolute right-0 top-full z-50 mt-3 w-60 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl;
+  animation: dropdownFadeIn 0.2s ease-out;
+}
+
+.dropdownHeader {
+  @apply flex items-center gap-3 p-4;
+}
+
+.dropdownAvatar {
+  @apply flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-blue-600;
+}
+
+.dropdownHeader p {
+  @apply text-sm font-semibold text-gray-800;
+}
+
+.dropdownHeader span {
+  @apply mt-1 block text-xs text-gray-400;
+}
+
+.dropdownDivider {
+  @apply border-t border-gray-100;
+}
+
+.dropdownLink {
+  @apply flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-medium text-gray-600 transition hover:bg-blue-50 hover:text-blue-600;
+}
+
+.dropdownLink svg {
+  @apply text-gray-400;
+}
+
+.dropdownLink:hover svg {
+  @apply text-blue-600;
+}
+
+.dropdownLogout {
+  @apply border-t border-gray-100 text-red-500 hover:bg-red-50 hover:text-red-600;
+}
+
+.dropdownLogout svg {
+  @apply text-red-400;
+}
+
+.dropdownLogout:hover svg {
+  @apply text-red-600;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* /src/components/navbar/VendorNavbar */
 
 

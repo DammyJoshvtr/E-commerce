@@ -1,6 +1,5 @@
-
 import Image from "next/image";
-import products from "@/src/data/products.json";
+import products from "@/src/data/buyerData/products.json";
 
 const data = products.slice(0, 4);
 
@@ -41,7 +40,10 @@ const CheckoutCard = () => {
               </div>
             </div>
 
-            <button className="removeItem" aria-label={`Remove ${product.name}`}>
+            <button
+              className="removeItem"
+              aria-label={`Remove ${product.name}`}
+            >
               ×
             </button>
           </div>
