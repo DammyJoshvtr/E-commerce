@@ -598,6 +598,230 @@ body {
 }
 
 
+/* =================================
+   VENDOR ORDER CARD
+================================= */
+
+.vendorOrderCard {
+  @apply flex flex-col rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md;
+}
+
+/* HEADER */
+
+.orderCardHeader {
+  @apply flex items-start justify-between gap-3 border-b border-gray-100 pb-4;
+}
+
+.orderIdLabel {
+  @apply text-[10px] font-bold tracking-widest text-gray-400;
+}
+
+.orderCardHeader h3 {
+  @apply mt-1 text-sm font-bold text-gray-900;
+}
+
+.orderStatus {
+  @apply rounded-full px-3 py-1.5 text-[11px] font-semibold;
+}
+
+.orderStatusPending {
+  @apply bg-yellow-50 text-yellow-700;
+}
+
+.orderStatusProcessing {
+  @apply bg-blue-50 text-blue-700;
+}
+
+.orderStatusShipped {
+  @apply bg-purple-50 text-purple-700;
+}
+
+.orderStatusDelivered {
+  @apply bg-green-50 text-green-700;
+}
+
+.orderStatusCancelled {
+  @apply bg-red-50 text-red-700;
+}
+
+/* CUSTOMER */
+
+.orderCustomer {
+  @apply flex items-center gap-3 py-5;
+}
+
+.orderCustomerAvatar {
+  @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm font-bold text-blue-600;
+}
+
+.orderCustomer h4 {
+  @apply text-sm font-semibold text-gray-800;
+}
+
+.orderCustomer p {
+  @apply mt-1 text-xs text-gray-400;
+}
+
+/* ORDER DETAILS */
+
+.orderCardDetails {
+  @apply flex flex-wrap items-center gap-5 border-b border-gray-100 pb-4;
+}
+
+.orderDetailItem {
+  @apply flex items-center gap-2 text-xs font-medium text-gray-500;
+}
+
+.orderDetailItem svg {
+  @apply text-gray-400;
+}
+
+/* PAYMENT */
+
+.orderPaymentInfo {
+  @apply flex items-center justify-between gap-3 py-4;
+}
+
+.orderPaymentInfo > div {
+  @apply flex flex-col gap-1;
+}
+
+.orderPaymentInfo span:first-child {
+  @apply text-xs text-gray-400;
+}
+
+.orderPaymentInfo strong {
+  @apply text-sm font-semibold text-gray-700;
+}
+
+.paymentStatus {
+  @apply rounded-full px-3 py-1 text-[11px] font-semibold;
+}
+
+.paymentStatusPaid {
+  @apply bg-green-50 text-green-700;
+}
+
+.paymentStatusPending {
+  @apply bg-yellow-50 text-yellow-700;
+}
+
+.paymentStatusFailed {
+  @apply bg-red-50 text-red-700;
+}
+
+.paymentStatusRefunded {
+  @apply bg-purple-50 text-purple-700;
+}
+
+/* FOOTER */
+
+.orderCardFooter {
+  @apply flex items-end justify-between gap-3 border-t border-gray-100 pt-4;
+}
+
+.orderCardFooter span {
+  @apply text-xs text-gray-400;
+}
+
+.orderCardFooter h3 {
+  @apply mt-1 text-lg font-bold text-gray-900;
+}
+
+.viewOrderButton {
+  @apply inline-flex items-center gap-2 rounded-lg bg-blue-50 px-3 py-2.5 text-xs font-semibold text-blue-600 transition hover:bg-blue-100;
+}
+
+/* Orders Page */
+.vendorOrdersPage {
+  @apply flex flex-col gap-7;
+}
+
+/* Header */
+.ordersPageHeader {
+  @apply flex flex-wrap items-center justify-between gap-5;
+}
+
+.ordersBreadcrumb {
+  @apply mb-2 text-xs font-medium text-gray-400;
+}
+
+.ordersPageHeader h1 {
+  @apply text-2xl font-bold tracking-tight text-gray-900;
+}
+
+.ordersPageHeader > div:first-child > p:last-child {
+  @apply mt-1 text-sm text-gray-500;
+}
+
+.ordersHeaderIcon {
+  @apply flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm font-medium text-gray-600 shadow-sm;
+}
+
+/* Summary */
+.ordersSummary {
+  @apply flex flex-wrap items-center gap-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm;
+}
+
+.ordersSummaryIcon {
+  @apply flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600;
+}
+
+.ordersSummary p {
+  @apply text-xs font-medium text-gray-500;
+}
+
+.ordersSummary h2 {
+  @apply mt-1 text-2xl font-bold text-gray-900;
+}
+
+.ordersSummaryNote {
+  @apply ml-auto text-xs text-gray-400;
+}
+
+/* Orders Section */
+.ordersListSection {
+  @apply flex flex-col gap-5;
+}
+
+.ordersSectionHeader {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}
+
+.ordersSectionHeader h2 {
+  @apply text-lg font-bold text-gray-900;
+}
+
+.ordersSectionHeader p {
+  @apply mt-1 text-xs text-gray-500;
+}
+
+.ordersSectionHeader > span {
+  @apply rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-600;
+}
+
+/* Orders Grid */
+.vendorOrdersGrid {
+  @apply grid grid-cols-1 gap-5 lg:grid-cols-2 2xl:grid-cols-3;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .vendorOrdersPage {
+    @apply gap-5;
+  }
+
+  .ordersHeaderIcon {
+    @apply w-full justify-center;
+  }
+
+  .ordersSummaryNote {
+    @apply ml-0 w-full;
+  }
+}
+
+
+
 
 
 /* ============================ */

@@ -1,0 +1,241 @@
+
+[
+  {
+    "id": "ORD-1001",
+    "customer": {
+      "name": "Daniel Okafor",
+      "email": "daniel.okafor@example.com",
+      "phone": "+2348012345678"
+    },
+    "items": [
+      {
+        "productId": "PRD-001",
+        "name": "Apple MacBook Air M2",
+        "quantity": 1,
+        "price": 1250000
+      }
+    ],
+    "totalAmount": 1250000,
+    "paymentMethod": "Card",
+    "paymentStatus": "Paid",
+    "orderStatus": "Processing",
+    "deliveryAddress": "12 Admiralty Way, Lekki, Lagos",
+    "orderDate": "2026-12-20"
+  },
+  {
+    "id": "ORD-1002",
+    "customer": {
+      "name": "Amaka Eze",
+      "email": "amaka.eze@example.com",
+      "phone": "+2348098765432"
+    },
+    "items": [
+      {
+        "productId": "PRD-004",
+        "name": "Wireless Bluetooth Headphones",
+        "quantity": 2,
+        "price": 45000
+      },
+      {
+        "productId": "PRD-010",
+        "name": "Wireless Computer Mouse",
+        "quantity": 1,
+        "price": 12000
+      }
+    ],
+    "totalAmount": 102000,
+    "paymentMethod": "Transfer",
+    "paymentStatus": "Paid",
+    "orderStatus": "Shipped",
+    "deliveryAddress": "25 Wetheral Road, Owerri, Imo",
+    "orderDate": "2026-12-20"
+  },
+  {
+    "id": "ORD-1003",
+    "customer": {
+      "name": "Chinedu Nwosu",
+      "email": "chinedu.nwosu@example.com",
+      "phone": "+2348034567890"
+    },
+    "items": [
+      {
+        "productId": "PRD-003",
+        "name": "Nike Air Force 1",
+        "quantity": 1,
+        "price": 85000
+      }
+    ],
+    "totalAmount": 85000,
+    "paymentMethod": "Card",
+    "paymentStatus": "Pending",
+    "orderStatus": "Pending",
+    "deliveryAddress": "8 Stadium Road, Port Harcourt, Rivers",
+    "orderDate": "2026-12-19"
+  },
+  {
+    "id": "ORD-1004",
+    "customer": {
+      "name": "Blessing Adeyemi",
+      "email": "blessing.adeyemi@example.com",
+      "phone": "+2348076543210"
+    },
+    "items": [
+      {
+        "productId": "PRD-008",
+        "name": "Men's Casual Polo Shirt",
+        "quantity": 3,
+        "price": 18000
+      }
+    ],
+    "totalAmount": 54000,
+    "paymentMethod": "Transfer",
+    "paymentStatus": "Paid",
+    "orderStatus": "Delivered",
+    "deliveryAddress": "14 University Road, Ibadan, Oyo",
+    "orderDate": "2026-12-18"
+  },
+  {
+    "id": "ORD-1005",
+    "customer": {
+      "name": "Emeka Obi",
+      "email": "emeka.obi@example.com",
+      "phone": "+2348056789123"
+    },
+    "items": [
+      {
+        "productId": "PRD-005",
+        "name": "Classic Wrist Watch",
+        "quantity": 1,
+        "price": 65000
+      },
+      {
+        "productId": "PRD-006",
+        "name": "Leather Laptop Backpack",
+        "quantity": 1,
+        "price": 55000
+      }
+    ],
+    "totalAmount": 120000,
+    "paymentMethod": "Card",
+    "paymentStatus": "Paid",
+    "orderStatus": "Processing",
+    "deliveryAddress": "6 GRA Phase 2, Port Harcourt, Rivers",
+    "orderDate": "2026-12-17"
+  },
+  {
+    "id": "ORD-1006",
+    "customer": {
+      "name": "Sarah Johnson",
+      "email": "sarah.johnson@example.com",
+      "phone": "+2348123456789"
+    },
+    "items": [
+      {
+        "productId": "PRD-012",
+        "name": "Ceramic Coffee Mug Set",
+        "quantity": 2,
+        "price": 15000
+      }
+    ],
+    "totalAmount": 30000,
+    "paymentMethod": "Cash on Delivery",
+    "paymentStatus": "Pending",
+    "orderStatus": "Pending",
+    "deliveryAddress": "22 Allen Avenue, Ikeja, Lagos",
+    "orderDate": "2026-12-16"
+  },
+  {
+    "id": "ORD-1007",
+    "customer": {
+      "name": "Ibrahim Musa",
+      "email": "ibrahim.musa@example.com",
+      "phone": "+2348145678901"
+    },
+    "items": [
+      {
+        "productId": "PRD-015",
+        "name": "Mechanical Gaming Keyboard",
+        "quantity": 1,
+        "price": 68000
+      }
+    ],
+    "totalAmount": 68000,
+    "paymentMethod": "Transfer",
+    "paymentStatus": "Paid",
+    "orderStatus": "Cancelled",
+    "deliveryAddress": "10 Ahmadu Bello Way, Kaduna",
+    "orderDate": "2026-12-15"
+  },
+  {
+    "id": "ORD-1008",
+    "customer": {
+      "name": "Precious Williams",
+      "email": "precious.williams@example.com",
+      "phone": "+2348167890123"
+    },
+    "items": [
+      {
+        "productId": "PRD-011",
+        "name": "Women's Handbag",
+        "quantity": 1,
+        "price": 42000
+      }
+    ],
+    "totalAmount": 42000,
+    "paymentMethod": "Card",
+    "paymentStatus": "Paid",
+    "orderStatus": "Delivered",
+    "deliveryAddress": "19 New Market Road, Enugu",
+    "orderDate": "2026-12-14"
+  },
+  {
+    "id": "ORD-1009",
+    "customer": {
+      "name": "Tunde Bakare",
+      "email": "tunde.bakare@example.com",
+      "phone": "+2348189012345"
+    },
+    "items": [
+      {
+        "productId": "PRD-002",
+        "name": "Samsung Galaxy S24",
+        "quantity": 1,
+        "price": 950000
+      }
+    ],
+    "totalAmount": 950000,
+    "paymentMethod": "Transfer",
+    "paymentStatus": "Paid",
+    "orderStatus": "Shipped",
+    "deliveryAddress": "31 Victoria Island, Lagos",
+    "orderDate": "2026-12-13"
+  },
+  {
+    "id": "ORD-1010",
+    "customer": {
+      "name": "Ngozi Peter",
+      "email": "ngozi.peter@example.com",
+      "phone": "+2348109876543"
+    },
+    "items": [
+      {
+        "productId": "PRD-009",
+        "name": "Minimalist Table Lamp",
+        "quantity": 2,
+        "price": 28000
+      },
+      {
+        "productId": "PRD-014",
+        "name": "Smart LED Desk Light",
+        "quantity": 1,
+        "price": 22000
+      }
+    ],
+    "totalAmount": 78000,
+    "paymentMethod": "Card",
+    "paymentStatus": "Paid",
+    "orderStatus": "Processing",
+    "deliveryAddress": "7 Independence Layout, Enugu",
+    "orderDate": "2026-12-12"
+  }
+]
