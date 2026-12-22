@@ -1,12 +1,6 @@
 import OverviewCard from "@/src/components/cards/vendorCards/OverviewCard";
-import data from "@/src/data/vendorData/OverviewData/data.json"
-import {
-  Package,
-  ShoppingBag,
-  Wallet,
-  Clock,
-} from "lucide-react";
-
+import overviewData from "@/src/data/vendorData/OverviewData.json";
+import { Package, ShoppingBag, Wallet, Clock } from "lucide-react";
 
 const icons = {
   package: Package,
@@ -18,14 +12,19 @@ const icons = {
 const Overview = () => {
   return (
     <div>
-      {data.map((c) => {
-
+      {overviewData.map((c) => {
         const Icon = icons[c.icon as keyof typeof icons];
 
-
         return (
-          <OverviewCard title={c.title} value={c.value} description={c.description} icon={Icon} />
-        )
+          <div key={c.title}>
+            <OverviewCard
+              title={c.title}
+              value={c.value}
+              description={c.description}
+              icon={Icon}
+            />
+          </div>
+        );
       })}
     </div>
   );

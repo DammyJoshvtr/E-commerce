@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import ProductCard from "@/src/components/cards/buyerCards/Card";
-import products from "@/src/data/products.json";
+import products from "@/src/data/buyerData/products.json";
 
 export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState("All");
