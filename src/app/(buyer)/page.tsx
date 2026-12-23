@@ -1,41 +1,21 @@
+
 "use client";
+
+import { useState } from "react";
 
 import type { Product } from "@/src/types/products";
 
-import { useState, useEffect } from "react";
+import useFetch from "@/src/hooks/useFetch";
+import { getProducts } from "@/src/api/products";
 
 import ProductCard from "@/src/components/cards/buyerCards/Card";
 
-const MOCK_PRODUCTS_DATABASE = "http://localhost:3001/products";
-
 export default function Home() {
+  const { data, loading, error } = useFetch<Product[]>(getProducts);
+
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    async function fetchProducts() {
-      try {
-        setLoading(true);
-
-        const response = await fetch(MOCK_PRODUCTS_DATABASE);
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch products");
-        }
-
-        const data: Product[] = await response.json();
-
-        setProducts(data);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchProducts();
-  }, []);
+  const products = data ?? [];
 
   const categories = [
     "All",
@@ -45,11 +25,12 @@ export default function Home() {
   const filteredProducts =
     selectedCategory === "All"
       ? products
-      : products.filter((product) => product.type === selectedCategory);
+      : products.filter(
+          (product) => product.type === selectedCategory
+        );
 
   return (
     <main className="mx-4 my-4">
-      {/* Categories */}
       <div className="categoryContainer">
         <h2 className="categoryTitle">Browse Categories</h2>
 
@@ -68,16 +49,19 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Products */}
       <div className="productContainer">
         {loading ? (
-          <p className="loadingMessage">loading...</p>
+          <p className="loadingMessage">Loading...</p>
+        ) : error ? (
+          <p>{error}</p>
         ) : products.length > 0 ? (
-          filteredProducts?.map((product) => (
+          filteredProducts.map((product) => (
             <ProductCard key={product.id} {...product} />
           ))
         ) : (
-          <p className="emptyProductsMessage">No products found.</p>
+          <p className="emptyProductsMessage">
+            No products found.
+          </p>
         )}
       </div>
     </main>
