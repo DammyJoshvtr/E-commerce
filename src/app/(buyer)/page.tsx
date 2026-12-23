@@ -1,12 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import type { Product } from "@/src/types/products";
+
+import { useState, useEffect } from "react";
 
 import ProductCard from "@/src/components/cards/buyerCards/Card";
-import products from "@/src/data/buyerData/products.json";
+
+const MOCK_PRODUCTS_DATABASE = "http://localhost:3001/products";
 
 export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        setLoading(true);
+
+        const response = await fetch(MOCK_PRODUCTS_DATABASE);
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch products");
+        }
+
+        const data: Product[] = await response.json();
+
+        setProducts(data);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchProducts();
+  }, []);
 
   const categories = [
     "All",
@@ -41,9 +70,15 @@ export default function Home() {
 
       {/* Products */}
       <div className="productContainer">
-        {filteredProducts.map((product) => (
-          <ProductCard key={product.id} {...product} />
-        ))}
+        {loading ? (
+          <p className="loadingMessage">loading...</p>
+        ) : products.length > 0 ? (
+          filteredProducts?.map((product) => (
+            <ProductCard key={product.id} {...product} />
+          ))
+        ) : (
+          <p className="emptyProductsMessage">No products found.</p>
+        )}
       </div>
     </main>
   );
