@@ -243,40 +243,22 @@
   ],
   "cart": [
     {
-      "productId": "1",
-      "name": "Wireless Bluetooth Headphones",
-      "type": "Electronics",
-      "picture": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
-      "price": 28500,
+      "productId": "8",
+      "name": "Minimal Leather Wallet",
+      "type": "Fashion",
+      "picture": "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80",
+      "price": 8500,
       "quantity": 1,
-      "id": "vm-8gNAU4yY"
+      "id": "Jf48Diva_3E"
     },
     {
-      "productId": "2",
-      "name": "Portable Bluetooth Speaker",
-      "type": "Electronics",
-      "picture": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80",
-      "price": 22000,
+      "productId": "8",
+      "name": "Minimal Leather Wallet",
+      "type": "Fashion",
+      "picture": "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80",
+      "price": 8500,
       "quantity": 1,
-      "id": "O3gVj1LEBAE"
-    },
-    {
-      "productId": "3",
-      "name": "USB-C Fast Charger",
-      "type": "Accessories",
-      "picture": "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80",
-      "price": 9500,
-      "quantity": 1,
-      "id": "ndeUQjWPmfo"
-    },
-    {
-      "productId": "3",
-      "name": "USB-C Fast Charger",
-      "type": "Accessories",
-      "picture": "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80",
-      "price": 9500,
-      "quantity": 1,
-      "id": "qstmiKIE3lA"
+      "id": "NhTHGsBslK0"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
