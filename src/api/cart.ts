@@ -1,7 +1,7 @@
 import type { Product } from "../types/products";
 
 export async function addToCart(product: Product) {
-  const MOCK_CART_DATABASE: string = "localhost:3001/cart"
+  const MOCK_CART_DATABASE: string = "http://localhost:3001/cart"
 
   const response = await fetch(
     `${MOCK_CART_DATABASE}?productId=${product.id}`
@@ -38,5 +38,27 @@ export async function addToCart(product: Product) {
 
     return await updateResponse.json()
   }
+
+  // otherwise add to Cart
+  const addResponse = await fetch(`${MOCK_CART_DATABASE}`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json"
+      
+    },
+    body: JSON.stringify({
+      productId: product.id,
+      name: product.name,
+      picture: product.picture,
+      price: product.price,
+      quantity: 1,
+    })
+  })
+
+  if(!addResponse.ok) {
+    throw new Error('Something went wrong, Could not add product')
+  }
+
+  return await addResponse.json();
 
 }

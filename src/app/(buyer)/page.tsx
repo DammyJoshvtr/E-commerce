@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -9,6 +8,7 @@ import useFetch from "@/src/hooks/useFetch";
 import { getProducts } from "@/src/api/products";
 
 import ProductCard from "@/src/components/cards/buyerCards/Card";
+import { addToCart } from "@/src/api/cart";
 
 export default function Home() {
   const { data, loading, error } = useFetch<Product[]>(getProducts);
@@ -25,9 +25,18 @@ export default function Home() {
   const filteredProducts =
     selectedCategory === "All"
       ? products
-      : products.filter(
-          (product) => product.type === selectedCategory
-        );
+      : products.filter((product) => product.type === selectedCategory);
+
+  const handleAddToCart = async (product: Product) => {
+    try {
+      await addToCart(product);
+      alert(`${product.name} has been added to cart`);
+    } catch (err) {
+      console.error('Failed to add product to Cart', err);
+
+      alert("Something went wrong. Please try again.");
+    }
+  };
 
   return (
     <main className="mx-4 my-4">
@@ -56,12 +65,14 @@ export default function Home() {
           <p>{error}</p>
         ) : products.length > 0 ? (
           filteredProducts.map((product) => (
-            <ProductCard key={product.id} {...product} />
+            <ProductCard
+              key={product.id}
+              {...product}
+              onAddToCart={() => handleAddToCart(product)}
+            />
           ))
         ) : (
-          <p className="emptyProductsMessage">
-            No products found.
-          </p>
+          <p className="emptyProductsMessage">No products found.</p>
         )}
       </div>
     </main>

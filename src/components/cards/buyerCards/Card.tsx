@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 
 type ProductCardProps = {
@@ -9,6 +11,10 @@ type ProductCardProps = {
   description: string;
 };
 
+type AddToCartProduct = ProductCardProps & {
+  onAddToCart: () => void;
+};
+
 const ProductCard = ({
   name,
   slug,
@@ -16,7 +22,8 @@ const ProductCard = ({
   type,
   price,
   description,
-}: ProductCardProps) => {
+  onAddToCart,
+}: AddToCartProduct) => {
   return (
     <article className="productCard">
       <div className="productImageContainer">
@@ -37,11 +44,11 @@ const ProductCard = ({
         <p className="productDescription">{description}</p>
 
         <div className="productFooter">
-          <p className="productPrice">
-            ₦{price.toLocaleString("en-NG")}
-          </p>
+          <p className="productPrice">₦{price.toLocaleString("en-NG")}</p>
 
-          <button className="addToCartButton">Add to Cart</button>
+          <button onClick={onAddToCart} className="onAddToCartButton">
+            Add to Cart
+          </button>
         </div>
       </div>
     </article>
