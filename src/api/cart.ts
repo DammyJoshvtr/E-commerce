@@ -1,7 +1,8 @@
 import type { Product } from "../types/products";
 
+const MOCK_CART_DATABASE: string = "http://localhost:3001/cart"
+
 export async function addToCart(product: Product) {
-  const MOCK_CART_DATABASE: string = "http://localhost:3001/cart"
 
   const response = await fetch(
     `${MOCK_CART_DATABASE}?productId=${product.id}`
@@ -49,6 +50,7 @@ export async function addToCart(product: Product) {
     body: JSON.stringify({
       productId: product.id,
       name: product.name,
+      type: product.type,
       picture: product.picture,
       price: product.price,
       quantity: 1,
@@ -61,4 +63,14 @@ export async function addToCart(product: Product) {
 
   return await addResponse.json();
 
+}
+
+export async function getCartItems() {
+  const response = await fetch(MOCK_CART_DATABASE);
+
+  if (!response.ok) {
+    throw new Error("Something went wrong, could not retrieve cart items");
+  }
+
+  return await response.json();
 }

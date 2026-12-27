@@ -46,7 +46,7 @@ const ProductCard = ({
         <div className="productFooter">
           <p className="productPrice">₦{price.toLocaleString("en-NG")}</p>
 
-          <button onClick={onAddToCart} className="onAddToCartButton">
+          <button onClick={onAddToCart} className="addToCartButton">
             Add to Cart
           </button>
         </div>

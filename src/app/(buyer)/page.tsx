@@ -32,7 +32,7 @@ export default function Home() {
       await addToCart(product);
       alert(`${product.name} has been added to cart`);
     } catch (err) {
-      console.error('Failed to add product to Cart', err);
+      console.error("Failed to add product to Cart", err);
 
       alert("Something went wrong. Please try again.");
     }
@@ -63,7 +63,7 @@ export default function Home() {
           <p className="loadingMessage">Loading...</p>
         ) : error ? (
           <p>{error}</p>
-        ) : products.length > 0 ? (
+        ) : filteredProducts.length > 0 ? (
           filteredProducts.map((product) => (
             <ProductCard
               key={product.id}
